@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 200" role="img" aria-label="海外超高清流媒体原生解锁示意图">
+  <rect width="460" height="200" fill="#F4F0E8" rx="6"/>
+  <rect x="16" y="16" width="428" height="168" fill="none" stroke="#DCD6CB" stroke-width="1"/>
+  <!-- 电影宽银幕画框 -->
+  <rect x="64" y="42" width="332" height="106" rx="4" fill="#F9F7F3" stroke="#1C352D" stroke-width="1.5"/>
+  <line x1="64" y1="56" x2="396" y2="56" stroke="#DCD6CB" stroke-width="1"/>
+  <line x1="64" y1="134" x2="396" y2="134" stroke="#DCD6CB" stroke-width="1"/>
+  <!-- 居中播放三角与古铜圆环 -->
+  <circle cx="230" cy="95" r="24" fill="none" stroke="#9E7E4E" stroke-width="1.5"/>
+  <polygon points="224,85 242,95 224,105" fill="#1C352D"/>
+  <!-- 左右装饰刻度 -->
+  <line x1="94" y1="95" x2="178" y2="95" stroke="#DCD6CB" stroke-width="1"/>
+  <line x1="282" y1="95" x2="366" y2="95" stroke="#DCD6CB" stroke-width="1"/>
+  <text x="230" y="170" text-anchor="middle" fill="#6E675F" font-size="12" font-family="serif">海外超高清剧集与影院片源 · 缓冲极速秒开</text>
+</svg>

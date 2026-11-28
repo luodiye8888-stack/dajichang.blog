@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>地区代理可用性检测与跨境网络自查工具 · 大机场</title>
+  <meta name="description" content="大机场地区代理可用性检测工具，帮助您快速排查企业局域网与高校网关主动拦截，或中国防火长城跨境连接限制与高峰丢包原因，并输出专属优化建议。">
+  <link rel="canonical" href="https://dajichang.blog/wangluo-zicha.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="index.html">
+        <span class="brand-seal" aria-hidden="true">大</span>
+        <span>大机场</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航目录">
+        <a href="index.html">返回首页</a>
+        <a href="index.html#downloads">客户端下载</a>
+        <a href="index.html#pricing">会员礼遇方案</a>
+        <a href="guibin-wenzhai.html">推荐资讯</a>
+        <a href="wangluo-zicha.html" class="active">地区可用性检测</a>
+      </nav>
+      <a class="btn btn-primary header-cta" href="https://cola.flyvaff.com/#/register/?code=ZUwI0gXX" rel="nofollow" target="_blank">立即注册</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">首页</a> / 地区代理可用性检测</div>
+        <span class="section-kicker">礼宾级网络环境诊断</span>
+        <h1>地区代理可用性检测与连接异常自查</h1>
+        <p class="section-lead" style="margin-top: 16px;">
+          跨境连接变慢或无法握手，通常源自两大截然不同的原因：本地网络管理员主动封锁代理，或公网跨境链路受到限制与拥塞。通过下方交互自查，30 秒内生成清晰诊断报告。
+        </p>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="diag-layout">
+        <!-- 左侧交互问卷 -->
+        <div class="lounge-card">
+          <span class="adv-index">第一步 · 描述您的当前网络环境</span>
+          <h2 style="margin-bottom: 24px;">选择接入场所与遇到的异常现象</h2>
+
+          <div class="diag-group">
+            <label class="group-title" for="envType">1. 当前所处的网络场所</label>
+            <select id="envType" class="diag-select">
+              <option value="home">家庭光纤宽带（电信 / 联通 / 移动 / 广电）</option>
+              <option value="mobile">手机移动蜂窝数据（移动 / 联通 / 电信热点）</option>
+              <option value="corp">企业办公局域网 / 金融或政企内网</option>
+              <option value="campus">高校校园网 / 科研机构认证网络</option>
+              <option value="hotel">酒店、机场或咖啡馆公共无线认证网络</option>
+            </select>
+          </div>
+
+          <div class="diag-group">
+            <label class="group-title">2. 勾选您观察到的本地限制特征（可多选）</label>
+            <div class="check-grid">
+              <label class="check-option">
+                <input type="checkbox" name="symptom" value="admin_portal">
+                <span>需要网页弹窗认证，或电脑安装了公司统一安全监控与证书管理软件</span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" name="symptom" value="admin_port">
+                <span>手机切换为移动数据后节点立刻恢复正常，仅在该无线网络下完全无响应</span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" name="symptom" value="admin_dns">
+                <span>登录专属客户端同步节点列表时直接跳转至单位拦截页面或提示证书不受信任</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="diag-group">
+            <label class="group-title">3. 勾选您观察到的跨境链路特征（可多选）</label>
+            <div class="check-grid">
+              <label class="check-option">
+                <input type="checkbox" name="symptom" value="gfw_peak">
+                <span>白天连接顺畅，一到晚间 20 点至 23 点丢包剧增、视频反复缓冲</span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" name="symptom" value="gfw_block">
+                <span>传统直连服务器频繁连接重置、无法完成握手，或海外网站域名解析超时</span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" name="symptom" value="gfw_protocol">
+                <span>更换家庭宽带与手机流量后，老旧协议节点依然无法连通</span>
+              </label>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px;">
+            <button type="button" id="runDiagBtn" class="btn btn-primary">立即执行环境检测并生成报告</button>
+            <button type="button" id="resetDiagBtn" class="btn btn-secondary">重置选项</button>
+          </div>
+        </div>
+
+        <!-- 右侧实时环境探测与报告输出 -->
+        <div class="lounge-card">
+          <span class="adv-index">第二步 · 实时检测结果与排查建议</span>
+          <h2>本地浏览器基础连通状态</h2>
+
+          <ul class="probe-list" aria-live="polite">
+            <li>
+              <span>当前网络在线状态</span>
+              <span id="probeOnline" class="status-pill">等待检测</span>
+            </li>
+            <li>
+              <span>浏览器协议与加密支持</span>
+              <span id="probeProtocol" class="status-pill">等待检测</span>
+            </li>
+            <li>
+              <span>本站点响应往返耗时</span>
+              <span id="probeLatency" class="status-pill">等待检测</span>
+            </li>
+            <li>
+              <span>识别出的主要受限类型</span>
+              <span id="probeCategory" class="status-pill">等待分析</span>
+            </li>
+          </ul>
+
+          <div id="diagReport" class="report-box">
+            <h3>尚未运行诊断</h3>
+            <p>
+              请在左侧选择您当前的网络场所与异常现象，点击「立即执行环境检测并生成报告」，系统将结合实时连通探针为您区分「网络管理员主动禁止代理连接」与「受到中国防火长城跨境连接限制」，并给出可执行解决步骤。
+            </p>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px;">
+            <a class="btn btn-primary" href="https://cola.flyvaff.com/#/register/?code=ZUwI0gXX" rel="nofollow" target="_blank">注册大机场专线改善连接</a>
+            <a class="btn btn-secondary" href="index.html">返回大机场首页</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="double-rule" aria-hidden="true"></div>
+
+      <!-- 两类核心受限场景科普说明 -->
+      <section class="section-spacer" style="padding-top: 56px;">
+        <div class="media-grid">
+          <article class="lounge-card">
+            <span class="adv-index">常见受限类别一</span>
+            <h3>网络管理员主动禁止代理连接</h3>
+            <p>
+              常见于企业办公局域网、金融与政企单位内网、高校校园网以及部分星级酒店无线认证网关。管理员通常会在出口防火墙上封锁非常规端口、阻断外部域名解析、开启深度流量审计，或强制要求安装企业根证书。
+            </p>
+            <p>
+              <strong>核心判断标志：</strong>一旦断开该无线网络改用手机蜂窝流量，原先无法连接的客户端与专线节点瞬间恢复正常。此时优先使用标准 443 端口加密通道、开启客户端本地加密解析，或在合规前提下切换至个人蜂窝热点。
+            </p>
+          </article>
+
+          <article class="lounge-card">
+            <span class="adv-index">常见受限类别二</span>
+            <h3>受到中国防火长城跨境连接限制</h3>
+            <p>
+              当您处于普通家庭光纤或手机移动网络，且本地没有任何企业防火墙，却依然遇到海外节点间歇性断流、老旧直连协议无法握手、域名解析返回异常地址或晚高峰严重丢包时，通常属于跨境公网链路限制与国际出口拥塞。
+            </p>
+            <p>
+              <strong>核心判断标志：</strong>切换不同宽带或手机流量后，普通公网直连节点依旧超时。最稳妥的解决方式是改用具备国内多线优化入口的跨境传输专线（如大机场全线专线节点），避开拥挤且易受干扰的公网国际出口。
+            </p>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        大机场 · 国际头等舱级跨境网络加速
+        <small>版权所有 © 大机场 · 保留全部权利</small>
+      </div>
+      <ul class="footer-links" aria-label="页脚导航">
+        <li><a href="sitemap.html">网站地图</a></li>
+        <li><a href="about.html">关于我们</a></li>
+        <li><a href="terms.html">服务条款</a></li>
+        <li><a href="privacy.html">隐私政策</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var runBtn = document.getElementById('runDiagBtn');
+      var resetBtn = document.getElementById('resetDiagBtn');
+      var envSelect = document.getElementById('envType');
+      var probeOnline = document.getElementById('probeOnline');
+      var probeProtocol = document.getElementById('probeProtocol');
+      var probeLatency = document.getElementById('probeLatency');
+      var probeCategory = document.getElementById('probeCategory');
+      var reportBox = document.getElementById('diagReport');
+
+      function setPill(el, text, level) {
+        el.textContent = text;
+        el.className = 'status-pill' + (level ? ' ' + level : '');
+      }
+
+      function measureSelfLatency(callback) {
+        var start = performance.now();
+        fetch(window.location.href, { method: 'HEAD', cache: 'no-store' })
+          .then(function () {
+            var ms = Math.max(1, Math.round(performance.now() - start));
+            callback(ms, true);
+          })
+          .catch(function () {
+            var ms = Math.max(1, Math.round(performance.now() - start));
+            callback(ms, false);
+          });
+      }
+
+      function buildReport(env, checkedValues, ms, reachable) {
+        var adminScore = 0;
+        var gfwScore = 0;
+
+        if (env === 'corp' || env === 'campus' || env === 'hotel') {
+          adminScore += 2;
+        }
+        if (env === 'home' || env === 'mobile') {
+          gfwScore += 1;
+        }
+
+        checkedValues.forEach(function (val) {
+          if (val.indexOf('admin_') === 0) adminScore += 2;
+          if (val.indexOf('gfw_') === 0) gfwScore += 2;
+        });
+
+        var title = '';
+        var summary = '';
+        var actions = [];
+        var categoryLabel = '';
+        var categoryLevel = 'ok';
+
+        if (!navigator.onLine) {
+          categoryLabel = '本地断网';
+          categoryLevel = 'warn';
+          title = '诊断结论：当前设备尚未接入互联网';
+          summary = '浏览器检测到当前处于离线状态。请先检查路由器指示灯、无线网络连接或手机蜂窝数据开关。';
+          actions = [
+            '确认本地宽带或无线网络已成功获取地址并完成认证弹窗登录。',
+            '恢复基础联网后重新点击检测按钮。'
+          ];
+        } else if (adminScore >= gfwScore && adminScore >= 3) {
+          categoryLabel = '疑似本地管理员限制';
+          categoryLevel = 'warn';
+          title = '诊断结论：高度疑似「网络管理员主动禁止代理连接」';
+          summary = '结合您所处的受管网络环境与勾选现象，当前连接异常大概率由企业局域网防火墙、高校网关过滤或酒店认证网关拦截引起，而非大机场远端节点故障。';
+          actions = [
+            '验证方法：临时关闭无线网络并切换至手机蜂窝流量测试，若立刻恢复畅通即可确认属于本地网关策略限制。',
+            '接入建议：优先选择基于 443 标准加密端口的专线节点，并在客户端中启用加密域名解析，避免明文查询被局域网劫持。',
+            '合规提示：若单位终端强制部署了审计安全软件，建议遵守所在机构网络安全规定，在个人设备与个人蜂窝网络下使用跨境加速服务。'
+          ];
+        } else if (gfwScore >= 3) {
+          categoryLabel = '疑似跨境链路受限';
+          categoryLevel = 'warn';
+          title = '诊断结论：高度疑似「受到中国防火长城跨境连接限制或晚高峰拥塞」';
+          summary = '您的本地基础网络环境相对开放，但公网国际出口在跨境传输阶段出现阻断、域名解析异常或晚间高峰期严重丢包，导致传统直连协议频繁超时。';
+          actions = [
+            '线路升级：弃用易受干扰的公网直连或廉价中转，改用具备国内多线入口的大机场高端跨境专线，从根源避开国际公网出口拥堵。',
+            '配置检查：在客户端中将规则模式设为「智能分流」，关闭已失效的旧版直连节点，优先选用香港、新加坡或东京专线节点。',
+            '系统校准：检查本机系统时间是否与标准北京时间误差超过 60 秒，时间偏差过大也会触发现代加密协议握手失败。'
+          ];
+        } else {
+          categoryLabel = '基础环境良好';
+          categoryLevel = 'ok';
+          title = '诊断结论：本地网络环境通畅，适合直接接入大机场专线';
+          summary = '当前浏览器连通性正常' + (reachable ? '（本站点往返耗时约 ' + ms + ' 毫秒）' : '') + '，未发现明显的局域网强拦截或严重跨境异常特征。';
+          actions = [
+            '可直接下载大机场对应系统专属客户端登录，无需手动配置第三方订阅链接，一键享受香港、新加坡、日本及北美专线。',
+            '若后续在晚间高峰期偶尔遇到个别节点响应偏慢，在客户端一键切换至相邻区域专线即可恢复极速秒开。'
+          ];
+        }
+
+        setPill(probeCategory, categoryLabel, categoryLevel);
+
+        var html = '<h3>' + title + '</h3><p>' + summary + '</p><ul>';
+        actions.forEach(function (item) {
+          html += '<li>' + item + '</li>';
+        });
+        html += '</ul>';
+        reportBox.innerHTML = html;
+      }
+
+      runBtn.addEventListener('click', function () {
+        var checked = Array.prototype.slice.call(document.querySelectorAll('input[name="symptom"]:checked')).map(function (el) {
+          return el.value;
+        });
+
+        setPill(probeOnline, navigator.onLine ? '已联网' : '已离线', navigator.onLine ? 'ok' : 'warn');
+        setPill(probeProtocol, window.location.protocol === 'https:' ? '安全加密连接' : '本地预览模式', 'ok');
+        setPill(probeLatency, '正在测量...', '');
+
+        measureSelfLatency(function (ms, reachable) {
+          setPill(probeLatency, reachable ? (ms + ' 毫秒') : '本地文件模式', reachable ? 'ok' : 'warn');
+          buildReport(envSelect.value, checked, ms, reachable);
+        });
+      });
+
+      resetBtn.addEventListener('click', function () {
+        envSelect.value = 'home';
+        Array.prototype.slice.call(document.querySelectorAll('input[name="symptom"]')).forEach(function (el) {
+          el.checked = false;
+        });
+        setPill(probeOnline, '等待检测', '');
+        setPill(probeProtocol, '等待检测', '');
+        setPill(probeLatency, '等待检测', '');
+        setPill(probeCategory, '等待分析', '');
+        reportBox.innerHTML = '<h3>已重置检测项</h3><p>请重新选择当前网络场所与现象后点击「立即执行环境检测并生成报告」。</p>';
+      });
+    })();
+  </script>
+</body>
+</html>
